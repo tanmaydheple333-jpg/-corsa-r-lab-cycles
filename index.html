@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORSA R LAB — Flagship Editorial Showcase</title>
+
+  <!-- Fonts: Cormorant Garamond (display) + Inter (body/specs/pricing) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090b0f',
+            titanium: '#11151d',
+            champagne: '#d6bf92',
+            mist: '#9ba3b4',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ground: #090b0f;
+      --bg-titanium: #11151d;
+      --hairline: rgba(214, 191, 146, 0.22);
+      --hairline-strong: rgba(214, 191, 146, 0.48);
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+      --hero-bg-start: #1b090d;
+      --hero-accent: #e06a78;
+      --hero-glow: rgba(224, 106, 120, 0.28);
+      --hero-border: rgba(224, 106, 120, 0.38);
+      --hero-cta-bg: #e06a78;
+      --hero-cta-text: #090b0f;
+    }
+
+    body {
+      background-color: var(--bg-ground);
+      color: #f4f2ed;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline {
+      border-color: var(--hairline);
+    }
+
+    .glass-bar {
+      background: rgba(9, 11, 15, 0.74);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Dynamic Hero Theme Transitions */
+    .hero-dynamic {
+      background: linear-gradient(135deg, var(--hero-bg-start) 0%, #090b0f 72%);
+      border-bottom: 1px solid var(--hero-border);
+      transition: background 0.65s var(--ease-lux), border-color 0.55s var(--ease-lux);
+    }
+
+    .hero-accent-text {
+      color: var(--hero-accent);
+      transition: color 0.5s var(--ease-lux);
+    }
+
+    .hero-cta-btn {
+      background-color: var(--hero-cta-bg);
+      color: var(--hero-cta-text);
+      border: 1px solid var(--hero-border);
+      transition: background-color 0.5s var(--ease-lux), color 0.5s var(--ease-lux), border-color 0.5s var(--ease-lux), transform 0.25s var(--ease-lux);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.62s var(--ease-lux);
+      will-change: transform;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .carousel-track.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* 3D tilt + specular glint stage */
+    .tilt-stage {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 50%;
+      --glint-opacity: 0;
+      transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    .tilt-glint {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: var(--glint-opacity);
+      transition: opacity 0.35s var(--ease-lux);
+      background: radial-gradient(
+        420px circle at var(--gx) var(--gy),
+        rgba(214, 191, 146, 0.16),
+        rgba(255, 255, 255, 0.05) 35%,
+        transparent 72%
+      );
+      z-index: 3;
+    }
+
+    /* Pure dark-studio radial lighting + halo mitigation for PNG assets */
+    .studio-canvas {
+      position: relative;
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 54%, rgba(214, 191, 146, 0.11), rgba(17, 21, 29, 0.65) 55%, rgba(9, 11, 15, 0.98) 100%);
+      mask-image: radial-gradient(ellipse 92% 86% at 50% 52%, #000 66%, rgba(0, 0, 0, 0.45) 86%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 52%, #000 66%, rgba(0, 0, 0, 0.45) 86%, transparent 100%);
+    }
+
+    .cycle-img {
+      mix-blend-mode: lighten;
+      filter: contrast(1.07) saturate(1.06);
+      transition: opacity 0.45s var(--ease-lux);
+    }
+
+    /* Grounded contact shadow beneath each cycle */
+    .contact-shadow {
+      position: relative;
+    }
+    .contact-shadow::after {
+      content: '';
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 8%;
+      height: 18px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 75%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    /* Accessible focus rings */
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 1.5px solid #d6bf92;
+      outline-offset: 3px;
+    }
+
+    .drawer-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .drawer-scroll::-webkit-scrollbar-track {
+      background: #090b0f;
+    }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background: rgba(214, 191, 146, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#f4f2ed] selection:bg-champagne/25 selection:text-champagne">
+
+  <!-- Sticky Glass Topbar -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6">
+    <nav aria-label="Primary Navigation" class="glass-bar mx-auto max-w-6xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <a href="#stage" class="font-display text-xl sm:text-2xl tracking-[0.18em] uppercase text-[#f4f2ed] shrink-0">
+        CORSA R LAB
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-[#c7cdd9]">
+        <li><a href="#editions" class="hover:text-champagne transition-colors">Flagships</a></li>
+        <li><a href="#matrix" class="hover:text-champagne transition-colors">Matrix</a></li>
+        <li><button type="button" data-open-drawer class="hover:text-champagne transition-colors uppercase tracking-[0.2em]">Atelier</button></li>
+      </ul>
+
+      <button
+        type="button"
+        data-open-drawer
+        aria-label="Open Atelier Reservation Drawer"
+        class="rounded-full border border-champagne/45 bg-champagne/10 hover:bg-champagne hover:text-obsidian text-champagne px-4 py-1.5 text-xs font-medium uppercase tracking-[0.16em] transition-all duration-300 tabular-nums shrink-0"
+      >
+        Reserve (<span id="reserveCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- 1. Full-Bleed Swipeable Hero Stage -->
+  <section id="stage" class="hero-dynamic relative min-h-[calc(100vh-4.5rem)] flex flex-col justify-between px-4 sm:px-8 py-10 sm:py-14 overflow-hidden">
+    <!-- Dynamic radial studio glow -->
+    <div
+      aria-hidden="true"
+      id="stageGlow"
+      class="pointer-events-none absolute inset-0 transition-all duration-700"
+      style="background: radial-gradient(circle at 68% 48%, var(--hero-glow), rgba(9, 11, 15, 0.92) 66%);"
+    ></div>
+
+    <div class="relative z-10 mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center my-auto">
+      <!-- Left Editorial Thesis & CTA -->
+      <div class="lg:col-span-5 space-y-5">
+        <p class="hero-accent-text text-[11px] uppercase tracking-[0.28em]" id="stageEditionLabel">
+          V01 — ROSSO CORSA
+        </p>
+        <h1 class="font-display text-5xl sm:text-6xl xl:text-7xl font-normal leading-[0.96] tracking-tight" id="stageTitle">
+          CORSA R <span class="italic hero-accent-text">V01</span>
+        </h1>
+        <div class="flex items-baseline gap-4 pt-1">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-mist">Allocation</span>
+          <span class="text-2xl sm:text-3xl font-medium hero-accent-text tabular-nums" id="stagePrice">$11,800</span>
+          <span class="text-xs text-mist tabular-nums" id="stageWeight">6.8 kg target</span>
+        </div>
+        <p class="text-sm sm:text-base text-[#c4cad6] leading-relaxed max-w-md" id="stageThesis">
+          Aero-monocoque layup engineered for wind-tunnel stability, direct-mount 52/36T transfer, and ceramic-bearing poise.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            id="stageReserveBtn"
+            class="hero-cta-btn rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] hover:brightness-110"
+          >
+            Configure &amp; Reserve
+          </button>
+          <a
+            href="#editions"
+            class="rounded-full border hairline hover:border-champagne/60 px-5 py-3 text-xs uppercase tracking-[0.2em] text-[#d5dae4] transition-colors"
+          >
+            View Flagships
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Swipeable 3-Slide Carousel + 3D Tilt Studio Stage -->
+      <div class="lg:col-span-7 space-y-4">
+        <div
+          id="heroTiltStage"
+          data-tilt
+          class="tilt-stage studio-canvas contact-shadow rounded-2xl border overflow-hidden"
+          style="border-color: var(--hero-border);"
+        >
+          <div class="tilt-glint" aria-hidden="true"></div>
+          <div id="carouselTrack" class="carousel-track relative z-[2] w-full">
+            <div class="w-full shrink-0 aspect-[16/10] flex items-center justify-center p-4 sm:p-8 select-none">
+              <img
+                src="./corsa-rosso.png"
+                alt="CORSA R V01 Rosso Corsa"
+                draggable="false"
+                class="cycle-img w-full h-full object-contain"
+                onerror="handleSlideMissing(this, 0);"
+              />
+            </div>
+            <div class="w-full shrink-0 aspect-[16/10] flex items-center justify-center p-4 sm:p-8 select-none">
+              <img
+                src="./corsa-alpine.png"
+                alt="CORSA R V02 Glacier Alpine"
+                draggable="false"
+                class="cycle-img w-full h-full object-contain"
+                onerror="handleSlideMissing(this, 1);"
+              />
+            </div>
+            <div class="w-full shrink-0 aspect-[16/10] flex items-center justify-center p-4 sm:p-8 select-none">
+              <img
+                src="./corsa-volt.png"
+                alt="CORSA R V03 Volt Edition"
+                draggable="false"
+                class="cycle-img w-full h-full object-contain"
+                onerror="handleSlideMissing(this, 2);"
+              />
+            </div>
+          </div>
+          <div
+            id="stageFallback"
+            class="hidden relative z-[3] text-center space-y-2 px-6 py-10"
+            role="status"
+          >
+            <p class="font-display text-2xl hero-accent-text">Asset Pending at Repo Root</p>
+            <p class="text-xs text-mist" id="stageFallbackPath">Expected ./corsa-rosso.png</p>
+          </div>
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-mist">
+            Drag, swipe, or use Left / Right keys
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="prevSlideBtn"
+              aria-label="Previous Bicycle Slide"
+              class="h-10 w-10 rounded-full border hairline bg-titanium/80 hover:border-champagne flex items-center justify-center text-sm transition-colors"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              id="nextSlideBtn"
+              aria-label="Next Bicycle Slide"
+              class="h-10 w-10 rounded-full border hairline bg-titanium/80 hover:border-champagne flex items-center justify-center text-sm transition-colors"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edition Switcher Pill Tabs -->
+    <div class="relative z-10 mx-auto w-full max-w-6xl pt-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Switch Hero Bicycle Slide">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-slide="0"
+          class="stage-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold transition-all"
+        >
+          V01 Rosso Corsa
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-slide="1"
+          class="stage-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] border hairline bg-titanium/70 text-[#d0d5df] hover:border-champagne/60 transition-all"
+        >
+          V02 Glacier Alpine
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-slide="2"
+          class="stage-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] border hairline bg-titanium/70 text-[#d0d5df] hover:border-champagne/60 transition-all"
+        >
+          V03 Volt Edition
+        </button>
+      </div>
+      <span class="text-[11px] uppercase tracking-[0.22em] text-mist" id="slideCounter">
+        01 / 03
+      </span>
+    </div>
+  </section>
+
+  <!-- 2. Three Flagship Cards Side-by-Side -->
+  <section id="editions" class="py-24 px-4 sm:px-8 border-b hairline">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 mb-2">FLAGSHIP EDITIONS</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-normal">
+            Three Bespoke <span class="italic text-champagne">Allocations</span>
+          </h2>
+        </div>
+        <p class="text-sm text-mist max-w-md">
+          Each frame is laid up to order with calibrated stiffness-to-weight ratios and hand-finished clearcoat.
+        </p>
+      </div>
+
+      <div id="editionsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 3. Spec & Price Comparison Matrix -->
+  <section id="matrix" class="py-24 px-4 sm:px-8 border-b hairline bg-titanium/30">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-10">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 mb-2">SPECIFICATION MATRIX</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-normal">
+          Side-by-Side <span class="italic text-champagne">Comparison</span>
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border hairline bg-titanium/80">
+        <table class="w-full text-left border-collapse min-w-[700px]">
+          <thead>
+            <tr class="border-b hairline text-[11px] uppercase tracking-[0.22em] text-champagne/85">
+              <th class="py-4 px-5 font-medium">Metric</th>
+              <th class="py-4 px-5 font-medium">V01 Rosso Corsa</th>
+              <th class="py-4 px-5 font-medium">V02 Glacier Alpine</th>
+              <th class="py-4 px-5 font-medium">V03 Volt Edition</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[rgba(214,191,146,0.12)] text-sm">
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Price</td>
+              <td class="py-4 px-5 font-medium text-champagne tabular-nums">$11,800</td>
+              <td class="py-4 px-5 font-medium text-champagne tabular-nums">$12,400</td>
+              <td class="py-4 px-5 font-medium text-champagne tabular-nums">$13,200</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Weight</td>
+              <td class="py-4 px-5 tabular-nums">6.8 kg target</td>
+              <td class="py-4 px-5 tabular-nums">6.5 kg target</td>
+              <td class="py-4 px-5 tabular-nums">6.3 kg target</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Drivetrain</td>
+              <td class="py-4 px-5">52/36T aero direct-mount, ceramic bearings</td>
+              <td class="py-4 px-5">50/34T climbing ratio, all-weather disc</td>
+              <td class="py-4 px-5">Dual-sided power telemetry, numbered headbadge</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Frame Layup</td>
+              <td class="py-4 px-5">Aero-monocoque race layup</td>
+              <td class="py-4 px-5">High-altitude endurance-aero layup</td>
+              <td class="py-4 px-5">Serialized flagship, custom lacquer</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Cockpit</td>
+              <td class="py-4 px-5">Integrated aero bar-stem</td>
+              <td class="py-4 px-5">Thermal-damped cockpit</td>
+              <td class="py-4 px-5">Monocoque telemetry cockpit</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 text-mist text-xs uppercase tracking-[0.16em]">Best For</td>
+              <td class="py-4 px-5 text-[#dce1ea]">Peloton &amp; Crit Racing</td>
+              <td class="py-4 px-5 text-[#dce1ea]">High-Pass Alpine Endurance</td>
+              <td class="py-4 px-5 text-[#dce1ea]">Collectors &amp; Prototype Telemetry</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Footer Credits -->
+  <footer class="py-12 px-4 sm:px-8 bg-obsidian">
+    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t hairline pt-8">
+      <div>
+        <div class="font-display text-2xl tracking-[0.18em] uppercase text-[#f4f2ed]">CORSA R LAB</div>
+        <p class="text-xs text-mist mt-1">Founder &amp; Owner: Tanmay Prabhakar Dheple</p>
+      </div>
+      <div class="text-xs sm:text-right text-[#cbd1dc] space-y-1">
+        <p>Developed By :- The Next Gen</p>
+        <p>Developer :- Tanmay Dheple</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4. Slide-Over Atelier Reservation Drawer -->
+  <div
+    id="drawerBackdrop"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="atelierDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerHeading"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-titanium border-l hairline translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
+  >
+    <div class="px-6 py-5 border-b hairline flex items-center justify-between">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-champagne/85">Atelier Allocation</p>
+        <h2 id="drawerHeading" class="font-display text-3xl">Reserve Build Slot</h2>
+      </div>
+      <button
+        type="button"
+        id="closeDrawerBtn"
+        aria-label="Close Reservation Drawer"
+        class="h-10 w-10 rounded-full border hairline hover:border-champagne flex items-center justify-center text-sm transition-colors"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="drawer-scroll flex-1 overflow-y-auto px-6 py-6 space-y-6">
+      <div>
+        <label for="drawerEdition" class="block text-[11px] uppercase tracking-[0.2em] text-champagne/85 mb-2">
+          Edition
+        </label>
+        <select
+          id="drawerEdition"
+          class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-[#f4f2ed]"
+        >
+          <option value="V01">V01 Rosso Corsa — $11,800</option>
+          <option value="V02">V02 Glacier Alpine — $12,400</option>
+          <option value="V03">V03 Volt Edition — $13,200</option>
+        </select>
+      </div>
+
+      <div>
+        <span class="block text-[11px] uppercase tracking-[0.2em] text-champagne/85 mb-2">
+          Frame Size
+        </span>
+        <div class="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Frame Size">
+          <button type="button" data-frame="52" class="frame-btn rounded-xl border border-champagne bg-champagne text-obsidian py-2.5 text-xs font-semibold tabular-nums">52 cm</button>
+          <button type="button" data-frame="54" class="frame-btn rounded-xl border hairline bg-obsidian text-[#d5dae4] py-2.5 text-xs tabular-nums">54 cm</button>
+          <button type="button" data-frame="56" class="frame-btn rounded-xl border hairline bg-obsidian text-[#d5dae4] py-2.5 text-xs tabular-nums">56 cm</button>
+          <button type="button" data-frame="58" class="frame-btn rounded-xl border hairline bg-obsidian text-[#d5dae4] py-2.5 text-xs tabular-nums">58 cm</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="drawerDrivetrain" class="block text-[11px] uppercase tracking-[0.2em] text-champagne/85 mb-2">
+          Wheel / Drivetrain Option
+        </label>
+        <select
+          id="drawerDrivetrain"
+          class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-[#f4f2ed]"
+        >
+          <option value="0" data-label="Reference Spec">Reference Spec (Included)</option>
+          <option value="900" data-label="Ceramic Speed Aero">Ceramic Speed Aero (+$900)</option>
+          <option value="1250" data-label="Dual-Sided Telemetry Pro">Dual-Sided Telemetry Pro (+$1,250)</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between rounded-xl border hairline bg-obsidian/80 px-4 py-3">
+        <span class="text-xs uppercase tracking-[0.18em] text-[#cfd5e0]">Quantity</span>
+        <div class="flex items-center gap-3">
+          <button type="button" id="qtyDec" aria-label="Decrease quantity" class="h-8 w-8 rounded-full border hairline hover:border-champagne text-sm">−</button>
+          <span id="qtyDisplay" class="w-6 text-center text-sm font-medium tabular-nums">1</span>
+          <button type="button" id="qtyInc" aria-label="Increase quantity" class="h-8 w-8 rounded-full border hairline hover:border-champagne text-sm">+</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="drawerNotes" class="block text-[11px] uppercase tracking-[0.2em] text-champagne/85 mb-2">
+          Fit &amp; Engraving Notes
+        </label>
+        <textarea
+          id="drawerNotes"
+          rows="3"
+          placeholder="Optional headbadge initials or cockpit reach note..."
+          class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-[#f4f2ed] placeholder:text-mist/60"
+        ></textarea>
+      </div>
+
+      <div class="rounded-2xl border hairline bg-obsidian p-5 space-y-2.5 text-sm">
+        <div class="flex justify-between text-mist">
+          <span>Subtotal</span>
+          <span id="calcSubtotal" class="text-[#f4f2ed] font-medium tabular-nums">$11,800</span>
+        </div>
+        <div class="flex justify-between text-mist">
+          <span>20% Reservation Deposit</span>
+          <span id="calcDeposit" class="text-champagne font-semibold tabular-nums">$2,360</span>
+        </div>
+        <div class="pt-2 border-t hairline flex justify-between text-xs text-mist">
+          <span>Balance on Completion</span>
+          <span id="calcBalance" class="tabular-nums">$9,440</span>
+        </div>
+      </div>
+
+      <div id="confirmBox" class="hidden rounded-2xl border border-champagne/55 bg-champagne/10 p-5 space-y-1.5">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-champagne font-semibold">Allocation Confirmed</p>
+        <p class="text-sm text-[#f4f2ed]">Reference: <strong id="confirmRef" class="tabular-nums text-champagne"></strong></p>
+        <p id="confirmDetail" class="text-xs text-[#d6dce6] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <div class="p-6 border-t hairline bg-obsidian/85">
+      <button
+        type="button"
+        id="confirmBtn"
+        class="w-full rounded-full bg-champagne text-obsidian hover:bg-[#e5d3ae] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] transition-colors"
+      >
+        Confirm Reservation
+      </button>
+    </div>
+  </aside>
+
+  <!-- Single Self-Contained Script -->
+  <script>
+    (() => {
+      const CYCLES = {
+        V01: {
+          id: 'V01',
+          slideIndex: 0,
+          label: 'V01 — ROSSO CORSA',
+          name: 'CORSA R V01',
+          title: 'V01 Rosso Corsa',
+          price: 11800,
+          weight: '6.8 kg target',
+          img: './corsa-rosso.png',
+          bgStart: '#1b090d',
+          accent: '#e06a78',
+          glow: 'rgba(224, 106, 120, 0.28)',
+          border: 'rgba(224, 106, 120, 0.42)',
+          ctaText: '#090b0f',
+          thesis: 'Aero-monocoque layup engineered for wind-tunnel stability, direct-mount 52/36T transfer, and ceramic-bearing poise.',
+          drivetrain: '52/36T aero direct-mount, ceramic bearings',
+          wheelset: '60mm Carbon Aero Clincher',
+          layup: 'Aero-monocoque race layup',
+          character: 'Peloton & Crit Racing',
+        },
+        V02: {
+          id: 'V02',
+          slideIndex: 1,
+          label: 'V02 — GLACIER ALPINE',
+          name: 'CORSA R V02',
+          title: 'V02 Glacier Alpine',
+          price: 12400,
+          weight: '6.5 kg target',
+          img: './corsa-alpine.png',
+          bgStart: '#0b1520',
+          accent: '#9bc7df',
+          glow: 'rgba(155, 199, 223, 0.26)',
+          border: 'rgba(155, 199, 223, 0.40)',
+          ctaText: '#090b0f',
+          thesis: 'High-altitude endurance-aero balance with a 6.5 kg target mass, 50/34T climbing ratio, and thermal-damped cockpit.',
+          drivetrain: '50/34T climbing ratio, all-weather disc',
+          wheelset: '38mm Ultralight Climb Tubeless',
+          layup: 'High-altitude endurance-aero layup',
+          character: 'High-Pass Alpine Endurance',
+        },
+        V03: {
+          id: 'V03',
+          slideIndex: 2,
+          label: 'V03 — VOLT EDITION',
+          name: 'CORSA R V03',
+          title: 'V03 Volt Edition',
+          price: 13200,
+          weight: '6.3 kg target',
+          img: './corsa-volt.png',
+          bgStart: '#171406',
+          accent: '#e6c645',
+          glow: 'rgba(230, 198, 69, 0.26)',
+          border: 'rgba(230, 198, 69, 0.42)',
+          ctaText: '#090b0f',
+          thesis: 'Limited serialized flagship at 6.3 kg with dual-sided power telemetry, custom lacquer, and numbered headbadge.',
+          drivetrain: 'Dual-sided power telemetry, numbered headbadge',
+          wheelset: '50mm Telemetry Carbon Spoke',
+          layup: 'Serialized flagship, custom lacquer',
+          character: 'Collectors & Prototype Telemetry',
+        },
+      };
+
+      const ORDER = ['V01', 'V02', 'V03'];
+
+      const state = {
+        activeId: 'V01',
+        slideIndex: 0,
+        frame: '52',
+        addon: 0,
+        addonLabel: 'Reference Spec',
+        qty: 1,
+        reserved: 0,
+      };
+
+      const usd = (n) =>
+        new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0,
+        }).format(n);
+
+      // Clean fallback only when PNG truly fails to load
+      window.handleSlideMissing = function (img, slideIdx) {
+        img.style.opacity = '0.15';
+        if (slideIdx === state.slideIndex) {
+          const id = ORDER[slideIdx];
+          const fb = document.getElementById('stageFallback');
+          const path = document.getElementById('stageFallbackPath');
+          if (path) path.textContent = `Expected ${CYCLES[id].img}`;
+          if (fb) fb.classList.remove('hidden');
+        }
+      };
+
+      // Render 3 Flagship Cards
+      function renderCards() {
+        const grid = document.getElementById('editionsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = ORDER.map((key) => {
+          const c = CYCLES[key];
+          return `
+          <article data-tilt class="tilt-stage rounded-2xl border hairline bg-titanium/85 p-6 flex flex-col justify-between gap-6 hover:border-champagne/45 transition-colors">
+            <div class="tilt-glint" aria-hidden="true"></div>
+            <div class="relative z-[2] space-y-4">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-champagne/80">
+                <span>${c.id}</span>
+                <span class="tabular-nums">${c.weight}</span>
+              </div>
+
+              <div class="studio-canvas contact-shadow rounded-xl border hairline aspect-[16/10] flex items-center justify-center p-3">
+                <img
+                  src="${c.img}"
+                  alt="${c.title}"
+                  class="cycle-img w-full h-full object-contain"
+                  onerror="this.style.opacity='0.2';"
+                />
+              </div>
+
+              <div class="flex items-baseline justify-between gap-3 pt-1">
+                <h3 class="font-display text-3xl">${c.title}</h3>
+                <span class="text-xl font-medium text-champagne tabular-nums">${usd(c.price)}</span>
+              </div>
+
+              <p class="text-sm text-[#c2c8d4] leading-relaxed">${c.thesis}</p>
+
+              <dl class="space-y-2 pt-3 border-t hairline text-xs">
+                <div class="flex justify-between gap-3">
+                  <dt class="text-mist uppercase tracking-[0.14em]">Drivetrain</dt>
+                  <dd class="text-right text-[#e7ebf2]">${c.drivetrain}</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-mist uppercase tracking-[0.14em]">Wheelset</dt>
+                  <dd class="text-right text-[#e7ebf2]">${c.wheelset}</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-mist uppercase tracking-[0.14em]">Layup</dt>
+                  <dd class="text-right text-[#e7ebf2]">${c.layup}</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-mist uppercase tracking-[0.14em]">Character</dt>
+                  <dd class="text-right text-champagne">${c.character}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button
+              type="button"
+              data-select="${c.id}"
+              class="relative z-[2] w-full rounded-full border border-champagne/45 hover:bg-champagne hover:text-obsidian text-champagne py-3 text-xs font-medium uppercase tracking-[0.2em] transition-all"
+            >
+              Select Edition
+            </button>
+          </article>
+        `;
+        }).join('');
+
+        grid.querySelectorAll('[data-select]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-select');
+            setActiveSlide(CYCLES[id].slideIndex);
+            drawerEdition.value = id;
+            updateCalc();
+            openDrawer();
+          });
+        });
+
+        bindTiltControllers();
+      }
+
+      const carouselTrack = document.getElementById('carouselTrack');
+
+      function applyHeroTheme(c) {
+        const root = document.documentElement.style;
+        root.setProperty('--hero-bg-start', c.bgStart);
+        root.setProperty('--hero-accent', c.accent);
+        root.setProperty('--hero-glow', c.glow);
+        root.setProperty('--hero-border', c.border);
+        root.setProperty('--hero-cta-bg', c.accent);
+        root.setProperty('--hero-cta-text', c.ctaText);
+      }
+
+      function setActiveSlide(index) {
+        const clamped = ((index % ORDER.length) + ORDER.length) % ORDER.length;
+        const id = ORDER[clamped];
+        const c = CYCLES[id];
+
+        state.slideIndex = clamped;
+        state.activeId = id;
+
+        applyHeroTheme(c);
+
+        if (carouselTrack) {
+          carouselTrack.classList.remove('is-dragging');
+          carouselTrack.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
+        }
+
+        document.getElementById('stageEditionLabel').textContent = c.label;
+        document.getElementById('stageTitle').innerHTML = `CORSA R <span class="italic hero-accent-text">${c.id}</span>`;
+        document.getElementById('stagePrice').textContent = usd(c.price);
+        document.getElementById('stageWeight').textContent = c.weight;
+        document.getElementById('stageThesis').textContent = c.thesis;
+        document.getElementById('slideCounter').textContent = `0${clamped + 1} / 0${ORDER.length}`;
+
+        const fb = document.getElementById('stageFallback');
+        if (fb) fb.classList.add('hidden');
+
+        document.querySelectorAll('.stage-pill').forEach((pill) => {
+          const isActive = Number(pill.getAttribute('data-slide')) === clamped;
+          pill.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            pill.className = 'stage-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold transition-all';
+            pill.style.backgroundColor = c.accent;
+            pill.style.color = c.ctaText;
+            pill.style.border = `1px solid ${c.border}`;
+          } else {
+            pill.className = 'stage-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] border hairline bg-titanium/70 text-[#d0d5df] hover:border-champagne/60 transition-all';
+            pill.style.backgroundColor = '';
+            pill.style.color = '';
+            pill.style.border = '';
+          }
+        });
+      }
+
+      // Pointer / Touch Swipe Drag for Carousel
+      (() => {
+        if (!carouselTrack) return;
+        let pointerDown = false;
+        let startX = 0;
+        let deltaX = 0;
+
+        carouselTrack.addEventListener('pointerdown', (e) => {
+          pointerDown = true;
+          startX = e.clientX;
+          deltaX = 0;
+          carouselTrack.classList.add('is-dragging');
+          carouselTrack.setPointerCapture(e.pointerId);
+        });
+
+        carouselTrack.addEventListener('pointermove', (e) => {
+          if (!pointerDown) return;
+          deltaX = e.clientX - startX;
+          const width = carouselTrack.parentElement.clientWidth || 1;
+          const baseOffset = -state.slideIndex * width;
+          carouselTrack.style.transform = `translate3d(${baseOffset + deltaX}px, 0, 0)`;
+        });
+
+        const finishDrag = () => {
+          if (!pointerDown) return;
+          pointerDown = false;
+          carouselTrack.classList.remove('is-dragging');
+          const threshold = 64;
+          if (deltaX < -threshold) {
+            setActiveSlide(state.slideIndex + 1);
+          } else if (deltaX > threshold) {
+            setActiveSlide(state.slideIndex - 1);
+          } else {
+            setActiveSlide(state.slideIndex);
+          }
+          deltaX = 0;
+        };
+
+        carouselTrack.addEventListener('pointerup', finishDrag);
+        carouselTrack.addEventListener('pointercancel', finishDrag);
+      })();
+
+      // Damped lerp 3D tilt + specular glint (disabled on touch & prefers-reduced-motion)
+      function bindTiltControllers() {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+        if (reducedMotion || coarsePointer) return;
+
+        document.querySelectorAll('[data-tilt]').forEach((el) => {
+          if (el.dataset.tiltBound) return;
+          el.dataset.tiltBound = 'true';
+
+          let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
+          let glintX = 50, glintY = 50, tgtGx = 50, tgtGy = 50;
+          let active = false;
+          let rafId = null;
+
+          const lerp = (a, b, t) => a + (b - a) * t;
+
+          const tick = () => {
+            curX = lerp(curX, tgtX, 0.1);
+            curY = lerp(curY, tgtY, 0.1);
+            glintX = lerp(glintX, tgtGx, 0.12);
+            glintY = lerp(glintY, tgtGy, 0.12);
+
+            el.style.setProperty('--rx', `${curX.toFixed(2)}deg`);
+            el.style.setProperty('--ry', `${curY.toFixed(2)}deg`);
+            el.style.setProperty('--gx', `${glintX.toFixed(1)}%`);
+            el.style.setProperty('--gy', `${glintY.toFixed(1)}%`);
+
+            if (active || Math.abs(curX) > 0.04 || Math.abs(curY) > 0.04) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          };
+
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            tgtY = (nx - 0.5) * 7.5;
+            tgtX = (0.5 - ny) * 6.5;
+            tgtGx = nx * 100;
+            tgtGy = ny * 100;
+            active = true;
+            el.style.setProperty('--glint-opacity', '1');
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          });
+
+          el.addEventListener('pointerleave', () => {
+            active = false;
+            tgtX = 0;
+            tgtY = 0;
+            tgtGx = 50;
+            tgtGy = 50;
+            el.style.setProperty('--glint-opacity', '0');
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          });
+        });
+      }
+
+      // Drawer logic
+      const drawer = document.getElementById('atelierDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const drawerEdition = document.getElementById('drawerEdition');
+      const drawerDrivetrain = document.getElementById('drawerDrivetrain');
+
+      function openDrawer() {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+        updateCalc();
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      }
+
+      function updateCalc() {
+        const c = CYCLES[drawerEdition.value] || CYCLES.V01;
+        const subtotal = (c.price + state.addon) * state.qty;
+        const deposit = Math.round(subtotal * 0.2);
+        const balance = subtotal - deposit;
+
+        document.getElementById('qtyDisplay').textContent = String(state.qty);
+        document.getElementById('calcSubtotal').textContent = usd(subtotal);
+        document.getElementById('calcDeposit').textContent = usd(deposit);
+        document.getElementById('calcBalance').textContent = usd(balance);
+      }
+
+      document.querySelectorAll('[data-open-drawer]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          drawerEdition.value = state.activeId;
+          openDrawer();
+        })
+      );
+
+      document.getElementById('stageReserveBtn').addEventListener('click', () => {
+        drawerEdition.value = state.activeId;
+        openDrawer();
+      });
+
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          return;
+        }
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight') setActiveSlide(state.slideIndex + 1);
+        if (e.key === 'ArrowLeft') setActiveSlide(state.slideIndex - 1);
+      });
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => setActiveSlide(state.slideIndex - 1));
+      document.getElementById('nextSlideBtn').addEventListener('click', () => setActiveSlide(state.slideIndex + 1));
+
+      document.querySelectorAll('.stage-pill').forEach((pill) =>
+        pill.addEventListener('click', () => setActiveSlide(Number(pill.getAttribute('data-slide'))))
+      );
+
+      drawerEdition.addEventListener('change', () => {
+        setActiveSlide(CYCLES[drawerEdition.value].slideIndex);
+        updateCalc();
+      });
+
+      drawerDrivetrain.addEventListener('change', () => {
+        const opt = drawerDrivetrain.options[drawerDrivetrain.selectedIndex];
+        state.addon = Number(drawerDrivetrain.value) || 0;
+        state.addonLabel = opt.getAttribute('data-label') || 'Reference Spec';
+        updateCalc();
+      });
+
+      document.querySelectorAll('.frame-btn').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          state.frame = btn.getAttribute('data-frame');
+          document.querySelectorAll('.frame-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'frame-btn rounded-xl border border-champagne bg-champagne text-obsidian py-2.5 text-xs font-semibold tabular-nums'
+              : 'frame-btn rounded-xl border hairline bg-obsidian text-[#d5dae4] py-2.5 text-xs tabular-nums';
+          });
+        })
+      );
+
+      document.getElementById('qtyDec').addEventListener('click', () => {
+        if (state.qty > 1) {
+          state.qty -= 1;
+          updateCalc();
+        }
+      });
+
+      document.getElementById('qtyInc').addEventListener('click', () => {
+        if (state.qty < 6) {
+          state.qty += 1;
+          updateCalc();
+        }
+      });
+
+      document.getElementById('confirmBtn').addEventListener('click', () => {
+        const c = CYCLES[drawerEdition.value] || CYCLES.V01;
+        const subtotal = (c.price + state.addon) * state.qty;
+        const deposit = Math.round(subtotal * 0.2);
+        const notes = document.getElementById('drawerNotes').value.trim();
+        const ref = `CRL-${Math.floor(100000 + Math.random() * 900000)}`;
+
+        state.reserved += state.qty;
+        document.getElementById('reserveCount').textContent = String(state.reserved);
+
+        document.getElementById('confirmRef').textContent = ref;
+        document.getElementById('confirmDetail').textContent =
+          `${state.qty}× ${c.title} · ${state.frame} cm · ${state.addonLabel} · 20% Deposit ${usd(deposit)}${notes ? ` · "${notes}"` : ''}`;
+        document.getElementById('confirmBox').classList.remove('hidden');
+      });
+
+      renderCards();
+      setActiveSlide(0);
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
